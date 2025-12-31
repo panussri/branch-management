@@ -1,0 +1,35 @@
+erDiagram
+    Region ||--|{ Area : contains
+    Area ||--|{ Branch : contains
+    Branch ||--|{ Employee : employs
+
+    Region {
+        string name
+        string manager_name
+    }
+
+    Area {
+        string name
+        string manager_name
+        float aggregated_sales
+        int count_branches
+    }
+
+    Branch {
+        string code
+        string location
+        %% Metrics (Quantitative)
+        float sales_volume
+        int customer_count
+        int transaction_volume
+    }
+
+    Employee {
+        string employee_id
+        string name
+        %% Attributes (Qualitative)
+        string position
+        int years_of_service
+        boolean has_insurance_license
+        boolean has_investment_license
+    }

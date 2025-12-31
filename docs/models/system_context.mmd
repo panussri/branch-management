@@ -1,0 +1,25 @@
+graph TD
+    User((User / Manager))
+    
+    subgraph "Branch Management System"
+        Dashboard[Dashboard UI]
+        SimEngine[Simulation Engine]
+        DataLayer[Data Service]
+    end
+    
+    subgraph "Data Store"
+        Snapshots[(Performance Snapshots)]
+        Structure[(Org Structure)]
+    end
+
+    User -->|Views Metrics| Dashboard
+    User -->|Adjusts Hierarchy| SimEngine
+    
+    Dashboard -->|Reads Aggregated Data| SimEngine
+    SimEngine -->|Calculates on the fly| DataLayer
+    
+    DataLayer -->|Fetches Static Data| Snapshots
+    DataLayer -->|Fetches Topology| Structure
+
+    classDef system fill:#f9f,stroke:#333,stroke-width:2px;
+    class Dashboard,SimEngine,DataLayer system;

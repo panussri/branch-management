@@ -1,0 +1,54 @@
+:root {
+    /* Premium Light Palette */
+    --color-bg-primary: #ffffff;
+    --color-bg-secondary: #f6f8fa;
+    --color-bg-tertiary: #eaeef2;
+
+    --color-text-primary: #24292f;
+    --color-text-secondary: #57606a;
+    --color-text-accent: #0969da;
+    /* Github-like blue */
+
+    --color-border: #d0d7de;
+    --color-success: #1a7f37;
+    --color-danger: #cf222e;
+
+    --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    /* App-like feel */
+}
+
+/* Scrollbar styling for high density */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-bg-tertiary);
+    border-radius: 5px;
+    border: 2px solid var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-border);
+}
+
+button {
+    font-family: inherit;
+}

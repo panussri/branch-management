@@ -1,0 +1,58 @@
+erDiagram
+    %% Core Hierarchy
+    Region ||--|{ Area : contains
+    Area ||--|{ Branch : contains
+    
+    %% Temporal Dimension
+    Snapshot ||--|{ BranchMeasurement : captures
+    Snapshot ||--|{ EmployeeAssignment : captures
+    
+    %% Branch Data
+    Branch ||--|| BranchFact : "has static details"
+    Branch ||--|{ BranchMeasurement : "has performance history"
+    
+    %% Employee Data
+    Branch ||--|{ EmployeeAssignment : "staffed by"
+    Employee ||--|| EmployeeFact : "is"
+    Employee ||--|{ EmployeeAssignment : "was assigned to"
+    EmployeeAssignment ||--|| EmployeeMetrics : "has individual perf"
+
+    %% Presets & UI Configuration
+    User ||--|{ ViewPreset : "configures"
+    ViewPreset }|--|{ MetricDefinition : "references"
+
+    ViewPreset {
+        string preset_id PK
+        string name
+        boolean is_default
+        %% UI State JSONs
+        json column_config "[{field_id, width, pinned}]"
+        json sort_config "{field_id, direction}"
+        json filter_config "{operator: 'AND', rules: []}"
+    }
+
+    MetricDefinition {
+        string field_id PK
+        string display_name
+        string data_type "number|currency|percent|string"
+        string description
+    }
+
+    BranchFact {
+        string branch_code FK
+        string facility_type
+        float square_footage
+    }
+
+    BranchMeasurement {
+        string branch_code FK
+        string snapshot_id FK
+        float total_sales
+        int headcount_actual
+    }
+
+    EmployeeAssignment {
+        string assignment_id PK
+        string role_title
+        boolean has_active_license
+    }
